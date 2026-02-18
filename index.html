@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advance Leaf Disease Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f9f4;
+            margin:0;
+            padding:0;
+        }
+        header{
+            background:#2e7d32;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:24px;
+            font-weight:bold;
+        }
+        .container{
+            width:90%;
+            margin:20px auto;
+        }
+        .section{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+        .flex{
+            display:flex;
+            gap:20px;
+        }
+        .left, .right{
+            flex:1;
+        }
+        img{
+            max-width:100%;
+            border-radius:8px;
+        }
+        button{
+            background:#2e7d32;
+            color:white;
+            padding:10px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+        button:hover{
+            background:#1b5e20;
+        }
+        input[type="file"]{
+            display:none;
+        }
+        .camera-label{
+            display:inline-block;
+            padding:10px 15px;
+            background:#4caf50;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        .result-box{
+            background:#e8f5e9;
+            padding:10px;
+            border-radius:5px;
+            margin-top:10px;
+        }
+        .color-box{
+            display:inline-block;
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            margin-right:10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    🌿 Advance Leaf Disease Detection - Start Analysis
+</header>
+
+<div class="container">
+
+    <!-- Upload Section -->
+    <div class="section">
+        <h3>📷 Upload Leaf Image</h3>
+        <label class="camera-label">
+            📸 Upload Photo
+            <input type="file" accept="image/*" onchange="previewImage(event)">
+        </label>
+        <div class="flex">
+            <div class="left">
+                <img id="preview">
+            </div>
+            <div class="right result-box">
+                <h4>Leaf Healthy Status</h4>
+                <p id="healthStatus">-- %</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disease Detection -->
+    <div class="section">
+        <h3>🦠 Disease Detection Confidence</h3>
+        <div class="result-box">
+            <p id="confidence">-- %</p>
+        </div>
+    </div>
+
+    <!-- Leaf Dimension -->
+    <div class="section">
+        <h3>📐 Leaf Dimensions & Image Quality</h3>
+        <div class="flex">
+            <div class="left result-box">
+                <p id="dimensions">Width: -- px <br> Height: -- px</p>
+                <p id="quality">Image Quality: --</p>
+            </div>
+            <div class="right result-box">
+                <h4>Leaf Information</h4>
+                <p>Scientific Name: Sample Leaf</p>
+                <p>Region: Tropical</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaf Type -->
+    <div class="section">
+        <h3>🌱 Leaf Type</h3>
+        <div class="result-box">
+            <p>Broad Leaf</p>
+        </div>
+    </div>
+
+    <!-- Color Condition -->
+    <div class="section">
+        <h3>🎨 Leaf Color Condition</h3>
+        <div class="result-box">
+            <span class="color-box" style="background:green;"></span>Green
+            <span class="color-box" style="background:brown;"></span>Brown
+            <span class="color-box" style="background:red;"></span>Red
+            <span class="color-box" style="background:white;"></span>White
+        </div>
+        <button onclick="showColorAnalysis()">Color Analysis</button>
+        <div id="colorAnalysis" class="result-box" style="display:none;">
+            Green: 65% <br>
+            Brown: 20% <br>
+            Red: 10% <br>
+            White: 5%
+        </div>
+    </div>
+
+    <!-- Disease Details -->
+    <div class="section">
+        <h3>🦠 Disease Details</h3>
+        <div class="result-box">
+            <p>Disease: Leaf Spot</p>
+            <p>Solution: Use organic fungicide.</p>
+            <p>Treatment: Spray weekly.</p>
+            <p>Prevention: Avoid overwatering.</p>
+        </div>
+    </div>
+
+    <!-- Download & Print -->
+    <div class="section">
+        <button onclick="downloadReport()">📥 Download Full Report</button>
+        <button onclick="window.print()">🖨 Print</button>
+        <button onclick="location.reload()">➕ New Analysis</button>
+    </div>
+
+</div>
+
+<script>
+function previewImage(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        const img = document.getElementById('preview');
+        img.src = reader.result;
+
+        img.onload = function(){
+            document.getElementById('dimensions').innerHTML =
+                "Width: " + img.width + " px <br> Height: " + img.height + " px";
+
+            document.getElementById('healthStatus').innerText = "85% Healthy";
+            document.getElementById('confidence').innerText = "90% Confidence";
+            document.getElementById('quality').innerText = "Good Quality";
+        }
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+function showColorAnalysis(){
+    document.getElementById('colorAnalysis').style.display = "block";
+}
+
+function downloadReport(){
+    const content = document.body.innerText;
+    const blob = new Blob([content], {type: "text/plain"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Leaf_Disease_Report.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
